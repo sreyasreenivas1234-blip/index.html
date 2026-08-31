@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ambareesh 🥹💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.8), transparent 25%),
+        radial-gradient(circle at 85% 80%, rgba(255,220,240,.7), transparent 30%),
+        linear-gradient(135deg, #f9e8f4, #e8f3df, #fff3d6);
+    color: #59495b;
+    overflow: hidden;
+}
+
+/* Floating flowers */
+
+.flower {
+    position: fixed;
+    font-size: 25px;
+    opacity: .65;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 0;
+}
+
+.f1 { left: 5%; animation-duration: 10s; }
+.f2 { left: 18%; animation-duration: 13s; animation-delay: 2s; }
+.f3 { left: 35%; animation-duration: 11s; animation-delay: 4s; }
+.f4 { left: 55%; animation-duration: 14s; animation-delay: 1s; }
+.f5 { left: 72%; animation-duration: 10s; animation-delay: 3s; }
+.f6 { left: 90%; animation-duration: 12s; animation-delay: 5s; }
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Main page */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 25px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.page.active {
+    display: flex;
+    animation: pageIn .8s ease;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: scale(.94) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Card */
+
+.card {
+    width: min(92vw, 700px);
+    padding: 45px 28px;
+    border-radius: 35px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow:
+        0 20px 60px rgba(100,70,100,.15),
+        inset 0 0 30px rgba(255,255,255,.4);
+    backdrop-filter: blur(15px);
+}
+
+.decor {
+    font-size: 30px;
+    margin-bottom: 18px;
+    letter-spacing: 8px;
+}
+
+h1 {
+    font-size: clamp(34px, 8vw, 60px);
+    color: #687e55;
+    line-height: 1.25;
+    margin-bottom: 25px;
+}
+
+.message {
+    font-size: clamp(22px, 5vw, 34px);
+    line-height: 1.5;
+    color: #765c72;
+    margin-bottom: 30px;
+}
+
+.long-message {
+    font-size: clamp(18px, 4.2vw, 26px);
+    line-height: 1.7;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .25s ease;
+    box-shadow: 0 7px 18px rgba(80,70,80,.15);
+}
+
+.yes {
+    background: #8eaa72;
+    color: white;
+}
+
+.no {
+    background: #eee1eb;
+    color: #69566a;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+/* Why screen */
+
+.why {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+/* Final page */
+
+.final-card {
+    background: rgba(255,255,255,.78);
+}
+
+.final-title {
+    color: #667c55;
+    font-size: clamp(30px, 7vw, 52px);
+}
+
+.final-description {
+    font-size: clamp(18px, 4.5vw, 25px);
+    line-height: 1.8;
+    margin-top: 25px;
+    color: #705a6e;
+}
+
+/* Music button */
+
+.music-control {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.85);
+    font-size: 23px;
+    display: none;
+}
+
+.music-control.show {
+    display: block;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    width: 9px;
+    height: 15px;
+    top: -20px;
+    z-index: 30;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .card {
+        padding: 35px 20px;
+        border-radius: 28px;
+    }
+
+    .decor {
+        font-size: 24px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 13px 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating flowers -->
+<div class="flower f1">🌷</div>
+<div class="flower f2">🌼</div>
+<div class="flower f3">🪻</div>
+<div class="flower f4">🌸</div>
+<div class="flower f5">🌷</div>
+<div class="flower f6">🌼</div>
+
+
+<!-- AUDIO -->
+
+<audio id="birthdayMusic" loop>
+    <source
+        src="Helmut%20Schenker%20-%20Happy%20Birthday%20%28Piano%20Version%29.mp3"
+        type="audio/mpeg">
+</audio>
+
+<button
+    class="music-control"
+    id="musicButton"
+    onclick="toggleMusic()">
+    🎵
+</button>
+
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+    <div class="card">
+
+        <div class="decor">🪻 🌷 💗 🌼 🪻</div>
+
+        <h1>
+            Happy Birthday Ambareesh🥹💗🪻
+        </h1>
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="startMusic(); nextPage(2)">
+                thank you!✨️
+            </button>
+
+            <button
+                class="no"
+                onclick="showWhy(1)">
+                no thanks
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY PAGE 1 -->
+
+<section class="page" id="why1">
+
+    <div class="card">
+
+        <div class="decor">🌷🥹🌷</div>
+
+        <div class="why">
+            Why?😭
+        </div>
+
+        <button
+            class="yes"
+            onclick="startMusic(); nextPage(2)">
+            ok.. thanks
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+    <div class="card">
+
+        <div class="decor">🎀 🌼 🥹 🌷 🎀</div>
+
+        <div class="message">
+            Happy bday my Cheesecake Pookieee princesss🎀🌼🥹✨️✨️
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="nextPage(3)">
+                thank you!!✨️✨️
+            </button>
+
+            <button
+                class="no"
+                onclick="showWhy(2)">
+                no thanks
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY PAGE 2 -->
+
+<section class="page" id="why2">
+
+    <div class="card">
+
+        <div class="decor">🌼🥹🌼</div>
+
+        <div class="why">
+            Why?😭
+        </div>
+
+        <button
+            class="yes"
+            onclick="nextPage(3)">
+            ok.. thanks
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+    <div class="card">
+
+        <div class="decor">🌷🌷🌷💗🌷🌷🌷</div>
+
+        <div class="message long-message">
+            Happy bdayyyyyyyyyy my Girl's girl,
+            Kiwiosorous, Chandumon, Chanduman,
+            Chanduosorous, Ladoo, Snow White,
+            Hamster, Chikoo, Chiku, Trojan Horse,
+            Alpha Lyrae, Albatross, Elsaa!!!!😭😭😭💗💗🌷🌷🌷🌷
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="nextPage(4)">
+                thank you!!!!!!!!✨️✨️
+            </button>
+
+            <button
+                class="no"
+                onclick="showWhy(3)">
+                no thanks
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY PAGE 3 -->
+
+<section class="page" id="why3">
+
+    <div class="card">
+
+        <div class="decor">🌷😭🌷</div>
+
+        <div class="why">
+            Why?😭
+        </div>
+
+        <button
+            class="yes"
+            onclick="nextPage(4)">
+            ok.. thanks
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+    <div class="card">
+
+        <div class="decor">🫠 ✨️ 🎀 ✨️ 🫠</div>
+
+        <div class="message">
+            Are you ready for officially your entering 18th year!??🫠✨️
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="nextPage(5); celebrate()">
+                yesss!!!🎀
+            </button>
+
+            <button
+                class="no"
+                onclick="showReadyAgain()">
+                no
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 4 AGAIN -->
+
+<section class="page" id="readyAgain">
+
+    <div class="card">
+
+        <div class="decor">🫠🌷✨️🌷🫠</div>
+
+        <div class="message">
+            Are you ready for officially your entering 18th year!??🫠✨️
+        </div>
+
+        <button
+            class="yes"
+            onclick="nextPage(5); celebrate()">
+            yesss!!!🎀
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL PAGE -->
+
+<section class="page" id="page5">
+
+    <div class="card final-card">
+
+        <div class="decor">
+            🌷 🎀 ✨️ 🌼 🥹 🌷 🎀
+        </div>
+
+        <h1 class="final-title">
+            🌷🎀✨️Happyy Bdayyyyy Chandumonn!!!!!✨️🎀🌷
+        </h1>
+
+        <p class="final-description">
+            My dearest friend I wanna be your friend in all upcoming years!!!😭😭😭😭😭😭😭
+            do I deserve a Pookiee Cheesecake like you!???🥹🥹🥹🫠✨️🎀🌷
+        </p>
+
+        <div class="decor" style="margin-top:25px;">
+            🌷🌼🪻💗🪻🌼🌷
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* -------------------------
+   PAGE NAVIGATION
+------------------------- */
+
+function hideAllPages() {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+}
+
+function nextPage(number) {
+
+    hideAllPages();
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+}
+
+
+/* -------------------------
+   WHY BUTTONS
+------------------------- */
+
+function showWhy(number) {
+
+    hideAllPages();
+
+    document.getElementById("why" + number)
+        .classList.add("active");
+
+}
+
+
+/* -------------------------
+   READY AGAIN
+------------------------- */
+
+function showReadyAgain() {
+
+    hideAllPages();
+
+    document.getElementById("readyAgain")
+        .classList.add("active");
+
+}
+
+
+/* -------------------------
+   MUSIC
+------------------------- */
+
+const music =
+    document.getElementById("birthdayMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+function startMusic() {
+
+    music.play()
+        .then(function() {
+
+            musicButton.classList.add("show");
+
+        })
+        .catch(function(error) {
+
+            console.log("Audio could not start:", error);
+
+        });
+
+}
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play();
+
+        musicButton.innerHTML = "🎵";
+
+    } else {
+
+        music.pause();
+
+        musicButton.innerHTML = "🔇";
+
+    }
+
+}
+
+
+/* -------------------------
+   CONFETTI
+------------------------- */
+
+function celebrate() {
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece =
+            document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        piece.style.transform =
+            "rotate(" +
+            Math.random() * 360 +
+            "deg)";
+
+        piece.style.background =
+            ["#f4a7c1",
+             "#a9c88d",
+             "#f6d77a",
+             "#c7a4d9",
+             "#ffffff"]
+            [Math.floor(Math.random() * 5)];
+
+        document.body.appendChild(piece);
+
+        setTimeout(function() {
+            piece.remove();
+        }, 4500);
+
+    }
+
+}
+
+</script>
+
+</body>
+  </html>
